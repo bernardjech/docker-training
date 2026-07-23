@@ -1,0 +1,30 @@
+services:
+  kldbhost:
+    image: postgres:16
+    container_name: kldbhost
+    environment:
+      POSTGRES_DB: klientdb
+      POSTGRES_PASSWORD: kldbpwd
+    volumes:
+      - voldb:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d klientdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  klientapp:
+    build: ./app
+    container_name: klientapp
+    environment:
+      DB_HOST: kldbhost
+      DB_NAME: klientdb
+      DB_USER: postgres
+      DB_PASSWORD: kldbpwd
+    depends_on:
+      kldbhost:
+        condition: service_healthy
+
+volumes:
+  voldb:
