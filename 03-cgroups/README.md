@@ -1,10 +1,10 @@
-# CGroups
+# cgroups
 
-Demonstrate how to use cgroups to set a memory limit for a program. All steps must be executed as root.
+This example demonstrates how to use cgroups to set a memory limit for a program. All steps must be executed as root.
 
 - Create the cgroup "memdemo":
 ```
-mkdir /sys/fs/cgroup/memdemo:
+mkdir /sys/fs/cgroup/memdemo
 ```
 - Set the memory limit for the "memdemo" cgroup to 100M:
 ```
