@@ -34,7 +34,7 @@ docker container rm webserver
 ```
 - try to remove the nginx image
 ```
-docker image rm nginx:latest
+docker image rm nginx
 ```
 - in the first terminal stop nginx using Ctrl-C
 - remove the container
