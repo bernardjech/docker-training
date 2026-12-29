@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import os
 import psycopg2
 import sys
 from datetime import datetime
@@ -16,10 +17,10 @@ def main():
 
     try:
         connection = psycopg2.connect(
-            host="dbhost",
-            database="persondb",
+            host=os.environ["POSTGRES_HOST"],
+            database=os.environ["POSTGRES_DB"],
             user="postgres",
-            password="pgpwd987"
+            password=os.environ["POSTGRES_PASSWORD"]
         )
 
         cursor = connection.cursor()

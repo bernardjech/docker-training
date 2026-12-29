@@ -9,22 +9,19 @@ docker network create dbnet
 - Start the PostgreSQL database container:
 ```
 docker run -d --network dbnet --name dbhost \
-  -e POSTGRES_PASSWORD=pgpwd987 -e POSTGRES_DB=persondb \
+  -e POSTGRES_PASSWORD=pwd123 -e POSTGRES_DB=persondb \
   -v ./db/init.sql:/docker-entrypoint-initdb.d/init.sql \
   -v dbvol:/var/lib/postgresql/data \
   postgres:16
-```
-- Verify the database container is running:
-```
-docker container logs dbhost
 ```
 - Build the PHP webserver
 ```
 docker build -t phpsrv web
 ```
-- Start the webserver
+- Start the PHP webserver
 ```
-docker run --network dbnet -p 80:8080 \
+docker run -d --network dbnet -p 80:8080 --name phpsrv \
+  -e POSTGRES_HOST=dbhost -e POSTGRES_PASSWORD=pwd123 -e POSTGRES_DB=persondb \
   -v ./web/index.php:/var/www/html/index.php \
   phpsrv
 ```
@@ -35,5 +32,7 @@ docker build -t race app
 ```
 - Start the race app a few times and watch the webpage change
 ```
-docker run --network dbnet -it race
+docker run -it --network dbnet \
+  -e POSTGRES_HOST=dbhost -e POSTGRES_PASSWORD=pwd123 -e POSTGRES_DB=persondb \
+  race
 ```

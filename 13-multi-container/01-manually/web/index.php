@@ -7,7 +7,12 @@
 <body>
   <h1>Go-Karts</h1>
   <?php
-    $conn = pg_connect("host=dbhost dbname=persondb user=postgres password=pgpwd987");
+    $conn = pg_connect(sprintf(
+        "host=%s dbname=%s user=postgres password=%s",
+        getenv("POSTGRES_HOST"),
+        getenv("POSTGRES_DB"),
+        getenv("POSTGRES_PASSWORD")
+    ));
     if (!$conn) {
         die("Connection failed");
     }
