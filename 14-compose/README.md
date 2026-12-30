@@ -13,5 +13,5 @@ docker compose up
 - Open the [PHP webpage](http://localhost/index.php)
 - Start the race app a few times and watch the webpage change
 ```
-docker compose run race
+docker compose run --rm race
 ```

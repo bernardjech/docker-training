@@ -6,6 +6,11 @@ services:
     volumes:
       - dbvol:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d persondb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks:
       - dbnet
 
@@ -17,6 +22,11 @@ services:
     env_file: .env
     volumes:
       - ./web/index.php:/var/www/html/index.php
+    healthcheck:
+      test: ["CMD-SHELL", "curl --silent --fail http://127.0.0.1:8080/fpm-ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks:
       - dbnet
 
@@ -27,6 +37,11 @@ services:
     tty: true
     deploy:
       replicas: 0
+    depends_on:
+      dbhost:
+        condition: service_healthy
+      phpsrv:
+        condition: service_healthy
     networks:
       - dbnet
 
